@@ -11,6 +11,9 @@ SRC_URI += "file://bpi_custom_device.properties \
 do_install_append () {
    install -m 644 ${WORKDIR}/bpi_custom_device.properties ${D}${sysconfdir}/device.properties
    ${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', 'echo "OneWiFiEnabled=true" >> ${D}${sysconfdir}/device.properties', '', d)}
+   ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', 'echo "ESTB_INTERFACE=brlan0" >> ${D}${sysconfdir}/device.properties', '', d)}
+   ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', 'sed -i "s/^DEVICE_TYPE=.*/DEVICE_TYPE=extender/" ${D}${sysconfdir}/device.properties', '', d)}
+   ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', 'echo "S3_AMAZON_SIGNING_URL=" >> ${D}${sysconfdir}/device.properties', '', d)}
    ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', 'sed -i "s/eth0/brlan0/g" ${D}/lib/rdk/startSSH.sh', '', d)}
 
    #self heal support
