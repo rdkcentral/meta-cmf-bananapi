@@ -5,6 +5,9 @@ DISTRO_FEATURES_append = " WanManagerUnificationEnable"
 
 DISTRO_FEATURES_append = " rdkb_wan_manager"
 
+# MultiWAN: FEATURE_RDKB_MULTIWAN for WanManager / PPPManager / Utopia / Parodus / P&M
+#DISTRO_FEATURES_append = " rdkb_multiwan"
+
 DISTRO_FEATURES_append = " halVersion3"
 
 DISTRO_FEATURES_append = " bridgeUtilsBin"

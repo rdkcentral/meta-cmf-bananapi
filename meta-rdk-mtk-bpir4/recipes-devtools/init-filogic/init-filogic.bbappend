@@ -1,3 +1,8 @@
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+
+# MultiWAN-capable pppoe_config.sh (RDKB_MULTIWAN=1 runtime path) when distro enables rdkb_multiwan
+SRC_URI_append = "${@bb.utils.contains('DISTRO_FEATURES', 'rdkb_multiwan', ' file://0001-pppoe-config-pppmgr-multiwan-support.patch', '', d)}"
+
 do_install_append(){
 
    install -d ${D}${sbindir}
