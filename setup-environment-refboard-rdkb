@@ -23,9 +23,35 @@ _TOPDIR=`pwd`
 
 export RDK_BSP_LAYER=none
 
-#select filogic880-bpi-r4.conf for BPI R4
-if [ -e "${_TOPDIR}/meta-cmf-filogic/setup-environment-release" ]; then
-	source meta-cmf-filogic/setup-environment-release
+if [ "X$MP_version" == "X4.3" ] && [ ! -e ${_TOPDIR}/meta-cmf-filogic/MP4_3_applied ] && [ ! -e ${_TOPDIR}/meta-filogic/MP4_3_applied ];
+then
+    cd ${_TOPDIR}/meta-filogic
+    git checkout 01f7d0b641fdf230fe1120870afe419ef4a9257b
+    cd -
+    cd ${_TOPDIR}/meta-cmf-filogic
+    git checkout 07212d3b7521be5555f5c8f273bbaa4c52a1a5d5
+    cd -
+    sed -i '/^#*DISTRO_FEATURES:append = " kernel6-12"$/s/^#//' \
+    ${_TOPDIR}/meta-cmf-bananapi/conf/distro/include/{rdk-bpi.inc,rdk-bpi-ap-extender.inc}
+    sed -i '/^DISTRO_FEATURES:append = " kernel6-6"$/s/^/#/' \
+    ${_TOPDIR}/meta-cmf-bananapi/conf/distro/include/{rdk-bpi.inc,rdk-bpi-ap-extender.inc}
+    sed -i '/^RDEPENDS:packagegroup-rdk-ccsp-broadband:remove = "cpuprocanalyzer"$/s/^/#/' \
+    ${_TOPDIR}/meta-cmf-filogic/recipes-core/packagegroups/packagegroup-rdk-ccsp-broadband.bbappend
+    echo 'RDEPENDS:${PN}-dev = ""' >> ${_TOPDIR}/meta-filogic/recipes-kernel/linux6-12-libc-headers/linux-libc-headers.inc
+    touch ${_TOPDIR}/meta-cmf-filogic/MP4_3_applied
+    touch ${_TOPDIR}/meta-filogic/MP4_3_applied
+fi
+
+if [ "X$MP_version" == "X4.3" ] ;then
+   if [ -e "${_TOPDIR}/meta-cmf-filogic/setup-environment" ]; then
+       source meta-cmf-filogic/setup-environment
+   fi
+else
+   if [ -e "${_TOPDIR}/meta-cmf-filogic/setup-environment-release" ]; then
+        source meta-cmf-filogic/setup-environment-release
+   fi
+   sed -i 's|SYSTEMD_SERVICE:${PN}:remove_broadband = "dropbear.service"|SYSTEMD_SERVICE:${PN}:remove_broadband = "${@bb.utils.contains('\''DISTRO_FEATURES'\'', '\''em_extender'\'', '\'' '\'','\''dropbear.service'\'', d)}"|' \
+${_TOPDIR}/meta-cmf-filogic/recipes-rdkb/sysint-broadband/sysint-broadband.bbappend
 fi
 
 if [[ -z $(grep 'meta-rdk-broadband-apps' conf/bblayers.conf) ]] && [[ -d  ../meta-rdk-broadband-apps ]]
@@ -46,29 +72,28 @@ fi
 export RDK_BSP_LAYER=meta-cmf-bananapi
 
 if [ ! -e ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia_changes_applied ]; then
-sed -i '19 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '39 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '40 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '8 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '42 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '43 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '21 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '170 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '171 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '172 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '179 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '180 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '199 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '200 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '201 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '202 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
-sed -i '203 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/^EXTRA_OECONF:remove.*bcm/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/posix-gwprovapp\.patch/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/0002-fix-swctl-missing-api\.patch/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/bbnote.*posix-gwprovapp/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/patch.*posix-gwprovapp/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/bbnote.*0002-fix-swctl/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/patch.*0002-fix-swctl/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/sysevent set lan-start 0/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/sysevent set bridge-stop 0/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/sysevent set bridge_mode */s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/echo.*sysevent set lan-status started/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/echo.*firewall/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/execute_dir \/etc\/utopia\/post\.d/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/touch \/tmp\/\.postd_started/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/lan-status started*/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
+sed -i '/sysevent set wan-status started*/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia.bbappend
 touch ${_TOPDIR}/meta-cmf-filogic/recipes-ccsp/util/utopia_changes_applied
 fi
 
 # commenting removing dbus.service from meta-cmf-filogic
 if [ ! -e ${_TOPDIR}/meta-cmf-filogic/recipes-core/dbus/dbus_change ]; then
-sed -i '19 s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-core/dbus/dbus_%.bbappend
+sed -i '/rm.*dbus\.service/s/^/#/' ${_TOPDIR}/meta-cmf-filogic/recipes-core/dbus/dbus_%.bbappend
 touch ${_TOPDIR}/meta-cmf-filogic/recipes-core/dbus/dbus_change
 fi
 
@@ -83,6 +108,16 @@ echo "DEPENDS += \"rdk-wifi-halif\"" >> ${_TOPDIR}/meta-cmf-broadband/recipes-cc
 touch ${_TOPDIR}/meta-filogic/recipes-wifi/hal/mt76_hal_change
 fi
 
+if grep -q 'librdmopenssl' ${_TOPDIR}/meta-rdk/recipes-common/rdm-agent/rdm-agent.bb; then
+    sed -i \
+        -e '/librdmopenssl/d' \
+        -e '/rdm_rsa_signature_verify/d' \
+        -e '/install -d.*\${D}\${includedir}\/rdm$/d' \
+        -e '/install -d.*\${D}\${libdir}$/d' \
+        ${_TOPDIR}/meta-rdk/recipes-common/rdm-agent/rdm-agent.bb
+    touch ${_TOPDIR}/meta-rdk/recipes-common/rdm-agent/rdm_hal_change
+fi
+
 if [ "X$FEATURE_TYPE" == "XEasyMesh" ]; then
     sed -i '/EasyMesh/s/^#//' ${_TOPDIR}/meta-cmf-bananapi/conf/distro/include/rdk-bpi.inc
     sed -i '/with_alsap/s/^#//' ${_TOPDIR}/meta-cmf-bananapi/conf/distro/include/rdk-bpi.inc
@@ -90,6 +125,11 @@ if [ "X$FEATURE_TYPE" == "XEasyMesh" ]; then
     if [ "X$EM_UNITTEST" == "Xyes" ]; then
     	sed -i '/Em_Unittest/s/^#//' ${_TOPDIR}/meta-cmf-bananapi/conf/distro/include/rdk-bpi.inc
     fi	
+fi
+
+if [ "X$ci_Staged_AUTOREV_Validation_Enabled" == "Xyes" ]; then
+    sed -i '/BuildFromTip/s/^#//' ${_TOPDIR}/meta-cmf-bananapi/conf/distro/include/rdk-bpi.inc
+    sed -i '/BuildFromTip/s/^#//' ${_TOPDIR}/meta-cmf-bananapi/conf/distro/include/rdk-bpi-ap-extender.inc
 fi
 
 if [ "X$FEATURE_TYPE" == "XEasyMesh" ] && [ "X$WITHOUT_ALSAP" == "Xyes" ]; then
@@ -101,8 +141,6 @@ if [ "X$FEATURE_TYPE" == "XEasyMesh" ] && [ "X$WITHOUT_ALSAP" == "Xyes" ]; then
     fi	
 fi
 
-    sed -i 's|SYSTEMD_SERVICE:${PN}:remove_broadband = "dropbear.service"|SYSTEMD_SERVICE:${PN}:remove_broadband = "${@bb.utils.contains('\''DISTRO_FEATURES'\'', '\''em_extender'\'', '\'' '\'','\''dropbear.service'\'', d)}"|' \
-${_TOPDIR}/meta-cmf-filogic/recipes-rdkb/sysint-broadband/sysint-broadband.bbappend
 
 echo 'RDEPENDS:${PN}-dev = ""' >> ${_TOPDIR}/meta-filogic/recipes-kernel/linux6-6-libc-headers/linux-libc-headers.inc
 
@@ -111,12 +149,26 @@ if [ "X$BPI_IMG_TYPE" == "Xnand" ]; then
 else # SD card image is default
     mkdir -p ${_TOPDIR}/downloads
     if [ -f ${_TOPDIR}/downloads/bpi-r4_sdmmc_bl2_6-6.img ] && [ -f ${_TOPDIR}/downloads/bpi-r4_sdmmc_fip_6-6.bin ] && [ -f ${_TOPDIR}/downloads/bpi-r4_sdmmc_bl2_B_6-6.img ] && [ -f ${_TOPDIR}/downloads/bpi-r4_sdmmc_fip_B_6-6.bin ]; then
-	    echo "Both bl2 and fip binaries are present in local workspace for 6.6 kernel."
+	    echo "Both bl2 and fip binaries are present in local workspace for 6.x kernel."
     else
 	    echo "**********************************************************************"
 	    echo "> Missing files are preventing the build from starting:"
-	    echo "> The BL2 and FIP binaries for kernel-6.6 aren't in the downloads directory. Copy these binaries into the directory and then restart the build. You can find instructions for creating the necessary binaries on the RDK-B Code Releases page: (https://wiki.rdkcentral.com/display/CMF/RDK-B+Code+Releases)"
+	    echo "> The BL2 and FIP binaries for kernel-6.x aren't in the downloads directory. Copy these binaries into the directory and then restart the build. You can find instructions for creating the necessary binaries on the RDK-B Code Releases page: (https://wiki.rdkcentral.com/display/CMF/RDK-B+Code+Releases)"
 	    echo "**********************************************************************"
 	    return 1
      fi
+fi
+
+if [ "X$COMPONENT_TYPE" == "XRDKB_OPTIONAL_ENABLED" ]; then
+    FILE="${_TOPDIR}/meta-cmf-bananapi/conf/distro/include/rdk-bpi.inc"
+
+    # Uncomment all RDKB_OPT_PKGS
+    sed -i '/^#.*RDKB_OPT_PKGS\[/s/^#//' "$FILE"
+
+    # Comment only SNMP and FW upgrade
+    sed -i '/RDKB_OPT_PKGS\[ccsp-snmp-pa\]/s/^/#/' "$FILE"
+    sed -i '/RDKB_OPT_PKGS\[fwupgrade-manager\]/s/^/#/' "$FILE"
+
+    # Uncomment RDKB_OPTIONAL_ENABLED
+    sed -i '/RDKB_OPTIONAL_ENABLED/s/^#//' "$FILE"
 fi

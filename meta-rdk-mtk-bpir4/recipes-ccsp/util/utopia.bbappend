@@ -1,14 +1,16 @@
 include meta-rdk-mtk-bpir4/recipes-ccsp/ccsp/ccsp_common_bananapi.inc
 
-FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
-
+FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI += "file://service_bridge_bpi.sh"
 
-do_install_append() {
+CFLAGS:append  = " ${@bb.utils.contains('DISTRO_FEATURES', 'matter', ' -DFEATURE_MATTER_ENABLED', '', d)}"
+
+do_install:append() {
 
 install -d ${D}${sysconfdir}/
 install -d ${D}${sysconfdir}/utopia/
 install -d -m 0777 ${D}/minidumps
+install -m 644 ${S}/source/scripts/init/syslog_conf/syslog.conf_default ${D}${sysconfdir}/
 DISTRO_WAN_ENABLED="${@bb.utils.contains('DISTRO_FEATURES','rdkb_wan_manager','true','false',d)}"
 if [ $DISTRO_WAN_ENABLED = 'true' ]; then
 
@@ -45,12 +47,20 @@ sed -i 's/^$CosaNAT::port_trigger_enabled=1/$CosaNAT::port_trigger_enabled=0/' $
 #Script for enabling bridge mode in BPIR4.
 #Renaming 6G interface name for WifiAgent
 if [ "${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', 'true', 'false', d)}" == "false" ]; then
-    sed -i "s/wifi2/wifi16/g" ${WORKDIR}/service_bridge_bpi.sh
+    sed -i "s/wifi2/wifi16/g" ${UNPACKDIR}/service_bridge_bpi.sh
 fi
-install -m 755 ${WORKDIR}/service_bridge_bpi.sh ${D}${sysconfdir}/utopia/service.d/
-install -m 755 ${WORKDIR}/service_bridge_bpi.sh ${D}${sysconfdir}/utopia/service.d/service_bridge.sh
+install -m 755 ${UNPACKDIR}/service_bridge_bpi.sh ${D}${sysconfdir}/utopia/service.d/
+install -m 755 ${UNPACKDIR}/service_bridge_bpi.sh ${D}${sysconfdir}/utopia/service.d/service_bridge.sh
 
 sed -i '/^#TOT_MSG_MAX=\$/s/^#//' ${D}${sysconfdir}/utopia/utopia_init.sh
+
+sed -i '/DEVICETYPE_MIGRATE="$(syscfg get devicetype_migrate)"/i\
+# devicetype_migrate is empty by default, causing DeviceType=DEV on BPI to be overridden to PROD.\
+if [ "$BOX_TYPE" = "bpi" ]; then\
+    syscfg set devicetype_migrate "0"\
+    syscfg commit\
+fi\
+' ${D}${sysconfdir}/utopia/utopia_init.sh
 
 #Adding self heal defaults
 echo "#SelfHeal
@@ -85,10 +95,20 @@ echo "#SelfHeal
 #TR069support
 \$EnableTR69Binary=true
 
+#bridgeUtils support
+\$bridge_util_enable=true
+
+#Enablemaptconfig
+\@mapt_config_flag=set
+
 #Custom Data Model
 \$custom_data_model_enabled=0
 \$custom_data_model_file_name=/usr/ccsp/tr069pa/custom_mapper.xml 
-\$AutoReboot=true" >> ${D}${sysconfdir}/utopia/system_defaults
+\$FW_LOG_FILE_PATH=/nvram/log/firewall
+\@FW_LOG_FILE_PATH_V2=/nvram/log/firewall
+\$RemoteDebuggerEnabled=true
+\$AutoReboot=true
+\$DeviceType=DEV" >> ${D}${sysconfdir}/utopia/system_defaults
 
 #Remote management
 sed -i 's/^\(\$mgmt_wan_httpsaccess=\)0/\11/' ${D}${sysconfdir}/utopia/system_defaults
@@ -96,8 +116,26 @@ sed -i 's/^\(\$mgmt_wan_httpaccess=\)1/\10/' ${D}${sysconfdir}/utopia/system_def
 sed -i 's/^\(\$mgmt_wan_httpsport=\)443/\18181/' ${D}${sysconfdir}/utopia/system_defaults
 sed -i '/mgmt_wan_httpaccess/i \$mgmt_wan_httpaccess_ert=1' ${D}${sysconfdir}/utopia/system_defaults
 
+
+install -d ${D}${sysconfdir}/utopia/service.d/service_syslog
+install -m 755 ${S}/source/scripts/init/service.d/service_syslog/*.sh ${D}${sysconfdir}/utopia/service.d/service_syslog
+install -m 644 ${S}/source/scripts/init/syslog_conf/syslog.conf_default ${D}${sysconfdir}/
+install -D -m 644 ${S}/source/scripts/init/syslog_conf/syslog.conf_default ${D}/fss/gw/${sysconfdir}/syslog.conf.${BPN}
+install -m 755 ${S}/source/scripts/init/syslog_conf/log_start.sh ${D}${sbindir}/
+install -m 755 ${S}/source/scripts/init/syslog_conf/log_handle.sh ${D}${sbindir}/
+install -m 755 ${S}/source/scripts/init/syslog_conf/syslog_conf_tool.sh ${D}${sbindir}/
+install -m 644 ${S}/source/scripts/init/service.d/event_flags ${D}${sysconfdir}/utopia/service.d/
+install -m 644 ${S}/source/scripts/init/service.d/rt_tables ${D}${sysconfdir}/utopia/service.d/rt_tables
+ln -sf /usr/sbin/log_start.sh ${D}/fss/gw/usr/sbin/log_start.sh
+ln -sf /usr/sbin/log_handle.sh ${D}/fss/gw/usr/sbin/log_handle.sh
+
+
+#Mounting nvram
+sed -i '/Before=CcspPandMSsp.service/a Requires=mount-nvram.service' ${D}${systemd_unitdir}/system/ApplySystemDefaults.service
 }
 
-FILES_${PN} += " \
+FILES:${PN} += " \
                 /minidumps/ \
 "
+
+SRC_URI:append = " file://wrynose-mapt-v6-masquerade.patch"
