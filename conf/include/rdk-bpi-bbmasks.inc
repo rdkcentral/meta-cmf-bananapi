@@ -25,7 +25,7 @@ BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', bb.utils.contain
 
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-thirdparty/opensync-headers/', '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-mesh/recipes-thirdparty/opensync-headers/', '', d)}"
-
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-common/mesh-agent/mesh-agent.bbappend', '', d)}"
 
 # Wrynose Parsing Error
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kernel6-12', '|meta-filogic/recipes-filter/libnfnetlink/libnfnetlink_1.0.1.bbappend', '',d)}"
