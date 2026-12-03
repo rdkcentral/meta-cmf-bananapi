@@ -9,6 +9,7 @@ EXTRA_OECONF:remove = " ONEWIFI_MULTIAP_APP_SUPPORT=true"
 
 
 DEPENDS:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'Core-RDKB', ' mesh-agent', '', d)}"
+DEPENDS:remove:wrynose = " mesh-agent"
 
 DEPENDS:remove = "${@'mesh-agent' if bb.utils.contains('DISTRO_FEATURES', 'Core-RDKB', True, False, d) and 'mesh-agent' not in d.getVar('RDKB_OPT_PKGS_ENABLED').split() else ''}"
 
