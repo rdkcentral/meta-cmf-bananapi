@@ -11,6 +11,7 @@ EXTRA_OECONF:remove = " ONEWIFI_MULTIAP_APP_SUPPORT=true"
 
 EXTRA_OECONF:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', ' PLATFORM_BANANAPI=true ', '', d)}"
 DEPENDS:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'Core-RDKB', ' mesh-agent', '', d)}"
+DEPENDS:remove:wrynose = " mesh-agent"
 
 SRC_URI += " \
     file://checkwifi.sh \
