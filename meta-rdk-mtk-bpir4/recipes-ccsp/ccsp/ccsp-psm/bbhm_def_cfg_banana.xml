@@ -1312,7 +1312,7 @@
    <Record name="dmsb.ethlink.1.alias" type="astr">WANOE</Record> 
    <Record name="dmsb.ethlink.1.name" type="astr">erouter0</Record> 
    <Record name="dmsb.ethlink.1.lowerlayers" type="astr"></Record> 
-   <Record name="dmsb.ethlink.1.macoffset" type="astr">3</Record> 
+   <Record name="dmsb.ethlink.1.macoffset" type="astr">0</Record>
    <Record name="dmsb.ethlink.1.baseiface" type="astr">lan0</Record> 
    <Record name="dmsb.ethlink.1.path" type="astr">Device.X_RDK_WanManager.Interface.1.VirtualInterface.1</Record>
    <Record name="dmsb.vlanmanager.ifcount" type="astr">1</Record> 
