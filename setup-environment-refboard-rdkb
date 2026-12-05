@@ -172,3 +172,8 @@ if [ "X$COMPONENT_TYPE" == "XRDKB_OPTIONAL_ENABLED" ]; then
     # Uncomment RDKB_OPTIONAL_ENABLED
     sed -i '/RDKB_OPTIONAL_ENABLED/s/^#//' "$FILE"
 fi
+if [ "X$EM_ASAN" == "Xyes" ]; then
+    # Enable ASAN for onewifi_em_ctrl/onewifi_em_agent (default is off)
+    sed -i '/^EM_ASAN_ENABLE/d' conf/local.conf
+    echo 'EM_ASAN_ENABLE = "1"' >> conf/local.conf
+fi
