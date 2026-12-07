@@ -1,3 +1,5 @@
+Upstream-Status: Pending
+
 diff --git a/net/netfilter/nf_nat_core.c b/net/netfilter/nf_nat_core.c
 index 9df883d79acc..bf4e1be74e39 100644
 --- a/net/netfilter/nf_nat_core.c
