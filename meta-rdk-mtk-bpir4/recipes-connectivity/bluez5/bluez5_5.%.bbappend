@@ -3,7 +3,7 @@ do_install:append() {
     install -m 0755 ${B}/tools/btattach ${D}${bindir}
 }
 
-SRC_URI_remove = "file://Bluetooth_service_dependency_broadband.patch \
+SRC_URI:remove = "file://Bluetooth_service_dependency_broadband.patch \
                   file://0001-bluetooth_service_in_generic.patch"
 
 ERROR_QA:remove = "patch-fuzz"
