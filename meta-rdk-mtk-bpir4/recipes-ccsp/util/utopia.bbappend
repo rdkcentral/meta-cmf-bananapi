@@ -4,6 +4,8 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI += "file://service_bridge_bpi.sh"
 
 CFLAGS:append  = " ${@bb.utils.contains('DISTRO_FEATURES', 'matter', ' -DFEATURE_MATTER_ENABLED', '', d)}"
+CFLAGS:append  = " ${@bb.utils.contains('DISTRO_FEATURES', 'feature_mape', ' -DFEATURE_MAPE', '', d)}"
+
 
 do_install:append() {
 
