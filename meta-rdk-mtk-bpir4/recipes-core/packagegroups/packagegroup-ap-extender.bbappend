@@ -17,4 +17,6 @@ RDEPENDS:packagegroup-ap-extender = "\
     mount-nvram \
     e2fsprogs-mke2fs \
 "
+
+RDEPENDS:packagegroup-ap-extender:append = " rdk-wps-monitor"
 DEPENDS += " ccsp-common-library"
