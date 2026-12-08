@@ -45,10 +45,14 @@ DISTRO_FEATURE:append = " telco_voice_feature_enable_persist"
 DISTRO_FEATURES:remove = " lan0_as_wan"
 
 #Need to enable below distro once required changes are merged 
-#DISTRO_FEATURES:append = " EasyMesh"
-#DISTRO_FEATURES:append = " with_alsap"
+DISTRO_FEATURES:append = " EasyMesh"
+DISTRO_FEATURES:append = " with_alsap"
 #DISTRO_FEATURES:append = " Em_Unittest"
 PREFERRED_VERSION_go = "1.24.%"
+
+#WPS
+DISTRO_FEATURES:append = " em_wps_support"
+DISTRO_FEATURES:append = " UWM_CTRL_WPS_SUPPORT"
 
 #Enable below distro to build Easymesh and dependent Wi-Fi components from tip (AUTOREV) during CI validation
 #DISTRO_FEATURES:append = " BuildFromTip"
@@ -114,8 +118,8 @@ RDKB_OPTIONAL_LIST[vardepvalue] = "${RDKB_OPTIONAL_LIST}"
 #RDKB_OPT_PKGS[Platform-Manager] = "${@bb.utils.contains('DISTRO_FEATURES', 'pm_lan_mgr', 'platformmanager', '', d)}"
 #RDKB_OPT_PKGS[Breakpad-wrapper] = "breakpad-wrapper"
 #RDKB_OPT_PKGS[crashupload] = "crashupload"
-#RDKB_OPT_PKGS[unified-wifi-mesh] = "${@bb.utils.contains('DISTRO_FEATURES', 'EasyMesh', 'unified-wifi-mesh unified-wifi-mesh-cli', '', d)}"
-#RDKB_OPT_PKGS[ieee1905] = "${@bb.utils.contains('DISTRO_FEATURES', 'with_alsap', 'ieee1905-em', '', d)}"
+RDKB_OPT_PKGS[unified-wifi-mesh] = "${@bb.utils.contains('DISTRO_FEATURES', 'EasyMesh', 'unified-wifi-mesh unified-wifi-mesh-cli', '', d)}"
+RDKB_OPT_PKGS[ieee1905] = "${@bb.utils.contains('DISTRO_FEATURES', 'with_alsap', 'ieee1905-em', '', d)}"
 #RDKB_OPT_PKGS[Telemetry_2] = "telemetry"
 #RDKB_OPT_PKGS[RFC] = "rfc"
 #RDKB_OPT_PKGS[rdkcertconfig] = "rdkcertconfig"

@@ -9,6 +9,14 @@ fi
 
 sleep 20
 
+# Isolated bridge for dedicated onboarding VAPs (wifi0.4 / wifi1.4).
+# Do not enslave to brlan0 or assign an IP — enrollment traffic must not
+# reach the LAN during the WPS button window.
+if ! brctl show | grep -q '^bronboard'; then
+    brctl addbr bronboard
+fi
+ip link set bronboard up
+
 iw phy phy0 interface add wifi0 type __ap
 iw phy phy0 interface add wifi0.1 type __ap
 iw phy phy0 interface add wifi0.2 type __ap
@@ -16,6 +24,7 @@ iw phy phy0 interface add wifi1 type __ap
 iw phy phy0 interface add wifi1.1 type __ap
 iw phy phy0 interface add wifi1.2 type __ap
 iw phy phy0 interface add wifi1.3 type __ap
+iw phy phy0 interface add wifi1.4 type __ap
 iw phy phy0 interface add wifi2 type __ap
 iw phy phy0 interface add wifi2.1 type __ap
 iw phy phy0 interface add wifi2.2 type __ap
@@ -31,6 +40,7 @@ wifi2_mac=`cat /nvram/mac_addresses.txt | grep -a wifi2 | cut -d " " -f 2 | head
 wifi1_1_mac=`cat /nvram/mac_addresses.txt | grep -a wifi1.1 | cut -d " " -f 2 | head -n1`
 wifi1_2_mac=`cat /nvram/mac_addresses.txt | grep -a wifi1.2 | cut -d " " -f 2 | head -n1`
 wifi1_3_mac=`cat /nvram/mac_addresses.txt | grep -a wifi1.3 | cut -d " " -f 2 | head -n1`
+wifi1_4_mac=`cat /nvram/mac_addresses.txt | grep -a wifi1.4 | cut -d " " -f 2 | head -n1`
 wifi2_1_mac=`cat /nvram/mac_addresses.txt | grep -a wifi2.1 | cut -d " " -f 2 | head -n1`
 wifi2_2_mac=`cat /nvram/mac_addresses.txt | grep -a wifi2.2 | cut -d " " -f 2 | head -n1`
 
@@ -42,6 +52,7 @@ ifconfig wifi1 down
 ifconfig wifi1.1 down
 ifconfig wifi1.2 down
 ifconfig wifi1.3 down
+ifconfig wifi1.4 down
 ifconfig wifi2 down
 ifconfig wifi2.1 down
 ifconfig wifi2.2 down
@@ -53,6 +64,7 @@ ip link set dev wifi1 address $wifi1_mac
 ip link set dev wifi1.1 address $wifi1_1_mac
 ip link set dev wifi1.2 address $wifi1_2_mac
 ip link set dev wifi1.3 address $wifi1_3_mac
+ip link set dev wifi1.4 address $wifi1_4_mac
 ip link set dev wifi2 address $wifi2_mac
 ip link set dev wifi2.1 address $wifi2_1_mac
 ip link set dev wifi2.2 address $wifi2_2_mac
@@ -64,6 +76,7 @@ ifconfig wifi1 up
 ifconfig wifi1.1 up
 ifconfig wifi1.2 up
 ifconfig wifi1.3 up
+ifconfig wifi1.4 up
 ifconfig wifi2 up
 ifconfig wifi2.1 up
 ifconfig wifi2.2 up
