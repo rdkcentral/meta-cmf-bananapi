@@ -4,4 +4,4 @@ do_install:append () {
 	sed -i '/Requires=network-online.target/d' ${D}${systemd_unitdir}/system/coredump-upload.path
 }
 
-CFLAGS_append += " -D_PLATFORM_BANANAPI_R4_ "
+CFLAGS:append += " -D_PLATFORM_BANANAPI_R4_ "
