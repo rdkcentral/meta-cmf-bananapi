@@ -7,6 +7,9 @@ CFLAGS:append = " -DFEATURE_SINGLE_PHY"
 CFLAGS:remove = " -DONEWIFI_MULTIAP_APP_SUPPORT"
 EXTRA_OECONF:remove = " ONEWIFI_MULTIAP_APP_SUPPORT=true"
 
+# Extender WPS onboarding. Gateway builds get the controller macro instead.
+CFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', bb.utils.contains('DISTRO_FEATURES', 'em_wps_support', ' -DUWM_EXT_WPS_SUPPORT ', '', d), '', d)}"
+CFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', '', bb.utils.contains('DISTRO_FEATURES', 'em_wps_support', ' -DUWM_CTRL_WPS_SUPPORT ', '', d), d)}"
 
 DEPENDS:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'Core-RDKB', ' mesh-agent', '', d)}"
 DEPENDS:remove:wrynose = " mesh-agent"

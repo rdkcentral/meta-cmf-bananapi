@@ -37,6 +37,13 @@
                     "RadioName": "wifi1",
                     "InterfaceList": [
                         {
+                            "InterfaceName": "wifi1.4",
+                            "Bridge": "bronboard",
+                            "vlanId": 0,
+                            "vapIndex": 5,
+                            "vapName": "onboarding_ssid_5g"
+			},
+			{
                             "InterfaceName": "wifi1.3",
                             "Bridge": "brlan0",
                             "vlanId": 0,
