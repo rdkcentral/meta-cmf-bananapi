@@ -174,3 +174,5 @@ DISTRO_FEATURES:append = "${@' Optional-RDKB' if d.getVar('RDKB_OPT_ENABLED_LIST
 DISTRO_FEATURES:remove = "${@bb.utils.contains('CORE_RDKB_ENABLED', '1', bb.utils.contains('RDKB_OPTIONAL_ENABLED', '1', ' ${RDKB_OPT_FEATURES_DISABLED}', ' ${RDKB_OPT_FEATURES_DISABLED}', d), '', d)}"
 
 PREFERRED_VERSION_mquickjs = "0.0.2%"
+#VLAN Manager integration
+#DISTRO_FEATURES:append = " vlan_manager"

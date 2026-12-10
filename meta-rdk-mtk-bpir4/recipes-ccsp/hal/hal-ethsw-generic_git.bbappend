@@ -10,3 +10,6 @@ SRC_URI:append += "file://gw_lan_refresh.patch"
 SRC_URI:append += "file://Ethernet-Lan-changes.patch"
 SRC_URI:append += "file://configurable-wan-interface-ethsw.patch"
 SRC_URI:append += "file://lan-client-empty-wifi-list.patch"
+SRC_URI:append += "file://vlanmanager-integration-ethsw.patch"
+
+CFLAGS:append = "${@bb.utils.contains('DISTRO_FEATURES', 'vlan_manager' , ' -DFEATURE_RDKB_VLAN_MANAGER ','', d)}"
