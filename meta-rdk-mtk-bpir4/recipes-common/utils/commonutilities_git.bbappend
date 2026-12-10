@@ -1,0 +1,1 @@
+CFLAGS:append += " -D_PLATFORM_BANANAPI_R4_ "
