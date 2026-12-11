@@ -85,6 +85,10 @@ DISTRO_FEATURES:append = " rrd"
 #Enable MAP-T
 DISTRO_FEATURES:append = " feature_mapt"
 DISTRO_FEATURES:append = " nat46"
+
+#Enable MAP-E: Uncomment below 1 line and comment above 2 lines(ie disable MAP-T)
+#DISTRO_FEATURES:append = " feature_mape"
+
 LINUXLIBCVERSION = "${@bb.utils.contains('DISTRO_FEATURES', 'kernel6-12', '6.12%', bb.utils.contains('DISTRO_FEATURES','kernel6-6', '6.6%', '5.4%',d), d)}"
 
 SECURITY_FORTIFY:pn-ccsp-xdns = "-Wno-error=unused-result"

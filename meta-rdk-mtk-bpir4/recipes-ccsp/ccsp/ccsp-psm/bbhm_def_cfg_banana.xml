@@ -1344,6 +1344,7 @@
    <Record name="dmsb.wanmanager.if.1.VirtualInterface.1.PPPInterface" type="astr"></Record> 
    <Record name="dmsb.wanmanager.if.1.VirtualInterface.1.IPInterface" type="astr">Device.IP.Interface.1</Record> 
    <Record name="dmsb.wanmanager.if.1.VirtualInterface.1.IP.Mode" type="astr">3</Record> 
+   <Record name="dmsb.wanmanager.if.1.VirtualInterface.1.IP.PreferredMode" type="astr"></Record>
    <Record name="dmsb.wanmanager.if.1.VirtualInterface.1.IP.IPv4Source" type="astr">2</Record> 
    <Record name="dmsb.wanmanager.if.1.VirtualInterface.1.IP.DHCPV4Interface" type="astr">Device.DHCPv4.Client.1</Record>
    <Record name="dmsb.wanmanager.if.1.VirtualInterface.1.IP.IPv6Source" type="astr">2</Record> 
@@ -1386,6 +1387,19 @@
 	  <!-- DHCP Manager  -->
   <Record name="dmsb.dhcpmanager.ClientNoOfEntries" type="astr">1</Record>
   <Record name="dmsb.dhcpmanager.Client.1.Alias" type="astr" >WANOE</Record>
+  <!-- MAP-E option, start -->
+  <Record name="dmsb.dhcpmanager.Client.1.ReqOptionNoOfEntries" type="astr">0</Record>
+  <Record name="dmsb.dhcpmanager.Client.1.ReqOption.1.Alias" type="astr">sip</Record>
+  <Record name="dmsb.dhcpmanager.Client.1.ReqOption.1.Tag" type="astr">120</Record>
+  <Record name="dmsb.dhcpmanager.Client.1.ReqOption.1.Order" type="astr">1</Record>
+  <Record name="dmsb.dhcpmanager.Client.1.ReqOption.2.Alias" type="astr">route</Record>
+  <Record name="dmsb.dhcpmanager.Client.1.ReqOption.2.Tag" type="astr">121</Record>
+  <Record name="dmsb.dhcpmanager.Client.1.ReqOption.2.Order" type="astr">2</Record>
+  <Record name="dmsb.dhcpmanager.dhcpv6.Client.1.RapidCommit" type="astr"></Record>
+  <Record name="dmsb.dhcpmanager.dhcpv6.Client.1.T1" type="astr"></Record>
+  <Record name="dmsb.dhcpmanager.dhcpv6.Client.1.T2" type="astr"></Record>
+  <Record name="dmsb.dhcpmanager.dhcpv6.Client.1.SupportedOptions" type="astr">3,23,24,25,94</Record>
+  <!-- end -->
 
   <Record name="dmsb.dhcpmanager.dhcpv6.ClientNoOfEntries" type="astr">1</Record>
 
