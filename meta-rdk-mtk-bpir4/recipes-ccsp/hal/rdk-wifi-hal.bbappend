@@ -6,6 +6,9 @@ CFLAGS:append = "${@bb.utils.contains_any('DISTRO_FEATURES', 'kernel6-12 kernel6
 CFLAGS:append = "${@bb.utils.contains('DISTRO_FEATURES', 'kernel6-12' , ' -DKERNEL_6_12 -DHOSTAPD_211_V6 ','', d)}"
 
 CFLAGS:append:kernel6-12 = " -DKERNEL_6_12 -DHOSTAPD_2_11"
+PROVIDES:append:onewifi = " hal-wifi"
+RPROVIDES:${PN}:append:onewifi = " hal-wifi"
+
 CFLAGS:append = " -fcommon"
 CFLAGS:append:wrynose = " -fcommon"
 EXTRA_OECONF:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', ' ONE_WIFIBUILD=true ', '', d)}"
