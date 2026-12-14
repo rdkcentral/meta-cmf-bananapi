@@ -279,6 +279,7 @@ SRC_URI:append = " \
     file://sta_assoc_req_v6.patch \
     file://wps_event_notify_cb_v6.patch \
     file://nl_attr_rx_phy_rate_info_v6.patch \
+    file://nl_attr_rx_phy_rate_info_order_v6.patch \
     file://radius_failover_v6_2_11.patch \
     file://mbssid_support_v6_2_11.patch \
     file://export_valid_chan_func_v6_2_11.patch \
