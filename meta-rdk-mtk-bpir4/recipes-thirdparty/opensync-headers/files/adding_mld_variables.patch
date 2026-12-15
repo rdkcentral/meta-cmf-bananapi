@@ -1,0 +1,48 @@
+Source: Referred from master branch of opensync core
+Upstream-Status: Backport
+
+--- /interfaces/opensync.ovsschema	2026-06-24 13:03:21.162840465 +0100
++++ /interfaces/opensync.ovsschema	2026-06-24 13:03:30.506897435 +0100
+@@ -3531,6 +3531,24 @@
+             "min": 0,
+             "max": 1
+           }
++        },
++      "mld_if_name": {
++          "type": {
++            "key": {
++              "type": "string"
++            },
++            "min": 0,
++            "max": 1
++          }
++        },
++        "mld_addr": {
++          "type": {
++            "key": {
++              "type": "string"
++            },
++            "min": 0,
++            "max": 1
++          }
+         }
+       },
+       "isRoot": true,
+@@ -3675,7 +3693,16 @@
+             },
+             "min": 0,
+             "max": 1
+-          } 
++          }
++        },
++      "mld_addr": {
++          "type": {
++            "key": {
++              "type": "string"
++            },
++            "min": 0,
++            "max": 1
++          }
+         }
+       },
+       "isRoot": true

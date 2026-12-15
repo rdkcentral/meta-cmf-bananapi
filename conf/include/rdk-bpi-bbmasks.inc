@@ -22,6 +22,10 @@ BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', bb.utils.contain
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', bb.utils.contains('DISTRO_FEATURES', 'em_extender', '', '|meta-rdk-ext/recipes-connectivity/bluez5', d), '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', bb.utils.contains('DISTRO_FEATURES', 'em_extender', '', '|openembedded-core/meta/recipes-connectivity/bluez5', d), '', d)}"
 
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-thirdparty/opensync-headers/', '', d)}"
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-mesh/recipes-thirdparty/opensync-headers/', '', d)}"
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-common/mesh-agent/mesh-agent.bbappend', '', d)}"
+
 # Wrynose Parsing Error
 BBMASK .= "|meta-rdk-oss-reference/recipes-gplv2/findutils/findutils_4.2.31.bb"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kernel6-12', '|meta-filogic/recipes-filter/libnfnetlink/libnfnetlink_1.0.1.bbappend', '',d)}"

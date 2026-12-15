@@ -1,0 +1,32 @@
+Upstream-Status: Pending
+
+diff --git a/rdkb_hal/src/ethsw/ccsp_hal_ethsw.c b/rdkb_hal/src/ethsw/ccsp_hal_ethsw.c
+index 5a3bb8e..e479adc 100644
+--- a/rdkb_hal/src/ethsw/ccsp_hal_ethsw.c
++++ b/rdkb_hal/src/ethsw/ccsp_hal_ethsw.c
+@@ -901,6 +901,10 @@ INT CcspHalExtSw_getAssociatedDevice(ULONG *output_array_size, eth_device_t **ou
+ 
+ 	system("cat /nvram/dnsmasq.leases | cut -d ' ' -f2 > /tmp/connected_mac.txt"); //storing the all associated device information in tmp folder
+ 	//storing the private wifi  associated device iformation in tmp folder
++	fp = fopen("/tmp/Associated_Devices.txt", "w");
++	if (fp == NULL)
++		return RETURN_ERR;
++	fclose(fp);
+ 	GetInterfaceName(interface_name,"/nvram/hostapd0.conf");
+ 	if (ethsw_is_valid_ifname(interface_name)) {
+ 		snprintf(buf, sizeof(buf), "iw dev %s station dump | grep Station | cut -d ' ' -f2 > /tmp/Associated_Devices.txt", interface_name);
+diff --git a/rdkb_hal/src/ethsw/ccsp_hal_ethsw_gsw.c b/rdkb_hal/src/ethsw/ccsp_hal_ethsw_gsw.c
+index 2562e78..ccbd9bc 100644
+--- a/rdkb_hal/src/ethsw/ccsp_hal_ethsw_gsw.c
++++ b/rdkb_hal/src/ethsw/ccsp_hal_ethsw_gsw.c
+@@ -1040,6 +1040,10 @@ INT CcspHalExtSw_getAssociatedDevice(ULONG *output_array_size, eth_device_t **ou
+ 
+ 	system("cat /nvram/dnsmasq.leases | cut -d ' ' -f2 > /tmp/connected_mac.txt"); //storing the all associated device information in tmp folder
+ 	//storing the private wifi  associated device iformation in tmp folder
++	fp = fopen("/tmp/Associated_Devices.txt", "w");
++	if (fp == NULL)
++		return RETURN_ERR;
++	fclose(fp);
+ 	GetInterfaceName(interface_name,"/nvram/hostapd0.conf");
+ 	if (ethsw_is_valid_ifname(interface_name)) {
+ 		snprintf(buf, sizeof(buf), "iw dev %s station dump | grep Station | cut -d ' ' -f2 > /tmp/Associated_Devices.txt", interface_name);
