@@ -51,6 +51,8 @@ BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-rdk-broadba
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-thirdparty/opensync-headers/', '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-mesh/recipes-thirdparty/opensync-headers/', '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-common/mesh-agent/mesh-agent.bbappend', '', d)}"
+BBMASK .= "|meta-cmf-broadband/recipes-core/barton-core/"
+BBMASK .= "|meta-cmf-broadband/recipes-matter/barton-matter/"
 
 ROOTFS_POSTPROCESS_COMMAND += "remove_elfutils_libs;"
 
