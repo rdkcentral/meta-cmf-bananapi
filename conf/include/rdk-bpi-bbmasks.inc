@@ -59,8 +59,7 @@ BBMASK .= "|openembedded-core/meta/recipes-connectivity/iw/iw_6.17.bb"
 BBMASK .= "|meta-rdk-oss-reference/recipes-gplv2/tar/tar_1.17.bb"
 
 #MASK the wifi-agent recipes for wrynose
-BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-ccsp/ccsp/ccsp-wifi-agent.bbappen
-', '', d)}"
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-ccsp/ccsp/ccsp-wifi-agent.bbappend', '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-broadband/recipes-ccsp/ccsp/ccsp-wifi-agent.bbappend', '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-filogic/recipes-ccsp/ccsp/ccsp-wifi-agent', '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-filogic/recipes-wifi/ccsp/ccsp-wifi-agent.bbappend', '', d)}"
