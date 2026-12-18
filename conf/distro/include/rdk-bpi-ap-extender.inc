@@ -25,7 +25,12 @@ DISTRO_FEATURES:append = " sdmmc"
 
 # Easymesh
 DISTRO_FEATURES:append = " EasyMesh"
-DISTRO_FEATURES:append = " with_alsap" 
+DISTRO_FEATURES:append = " with_alsap"
+
+# WPS
+DISTRO_FEATURES:append = " UWM_EXT_WPS_SUPPORT"
+DISTRO_FEATURES:append = " em_wps_support"
+DISTRO_FEATURES:append = " wps_support"
 
 # MLO
 DISTRO_FEATURES:append = " CONFIG_IEEE80211BE"
