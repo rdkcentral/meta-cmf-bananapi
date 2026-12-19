@@ -19,6 +19,7 @@ SRC_URI:append = " file://hal-function-changes.patch"
 SRC_URI:append = " file://RDKBACCL-954-hal-change.patch"
 SRC_URI:append = " file://configurable-wan-platform.patch"
 SRC_URI:append = " file://rdkbaccl-2084-firmware-bankinfo.patch"
+SRC_URI:append = " file://vlanmanager-integration-platform.patch"
 
 do_configure:append() {
      #For trimming the spaces
