@@ -1,6 +1,7 @@
 include ccsp_common_bananapi.inc
 inherit breakpad-wrapper
 
+CFLAGS_aarch64_append = "-Werror=format-truncation=1 -DDHCPV6_CLIENT_DIBBLER -DDHCPV4_CLIENT_UDHCPC -DUDHCPC_RUN_IN_BACKGROUND"
 CFLAGS:aarch64:append = "-Werror=format-truncation=1"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES','bridgeUtilsBin','halinterface','',d)}"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES','bridgeUtilsBin','hal-bridgeutil','',d)}"
