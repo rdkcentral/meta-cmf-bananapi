@@ -1,0 +1,143 @@
+Source: Prabhudas Gannavarapu <prabhudas_gannavarapu@comcast.com>
+Subject: Adding changes for crashupload application for Banana Pi R4
+Upstream-Status: Pending
+
+Index: uploadutils/mtls_upload.c
+==================================
+--- a/uploadutils/mtls_upload.c
++++ b/uploadutils/mtls_upload.c
+@@ -448,4 +448,114 @@ int performMetadataPostWithCertRotationEx(const char *upload_url, const char *fi
+ #endif
+ }
+ 
++#ifdef _PLATFORM_BANANAPI_R4_
++int performMetapostDataWithoutCert(const char *url, const char *filepath)
++{
++    CURLcode ret_code = CURLE_OK;
++    long http_code = 0;
++    char fileFullpath[1024] = {0};
++    void *curl = NULL;
++    curl_mime *mime = NULL;
++    curl_mimepart *part = NULL;
++
++    /* Initialize curl */
++    curl = doCurlInit();
++    if (!curl) {
++        COMMONUTILITIES_ERROR("%s: Failed to initialize curl\n", __FUNCTION__);
++        return -1;
++    }
++
++    snprintf(fileFullpath, sizeof(fileFullpath), "/minidumps/%s",filepath);
++    COMMONUTILITIES_INFO("%s: fileFullpath = %s \n", __FUNCTION__, fileFullpath);
++
++    /* Verify file exists */
++    if(access(fileFullpath, F_OK)!= 0) {
++        COMMONUTILITIES_ERROR("%s: File not found: %s\n", __FUNCTION__, fileFullpath);
++        ret_code = CURLE_READ_ERROR;
++        goto cleanup;
++    }
++
++    mime = curl_mime_init(curl);
++    if (!mime) {
++        COMMONUTILITIES_ERROR("%s: curl_mime_init failed\n", __FUNCTION__);
++        ret_code = CURLE_OUT_OF_MEMORY;
++        goto cleanup;
++    }
++    part = curl_mime_addpart(mime);
++    if (!part) {
++        COMMONUTILITIES_ERROR("%s: curl_mime_addpart failed\n", __FUNCTION__);
++        ret_code = CURLE_OUT_OF_MEMORY;
++        goto cleanup;
++    }
++    ret_code = curl_mime_name(part, "files");
++    if (ret_code != CURLE_OK) {
++        COMMONUTILITIES_ERROR("%s: curl_mime_name failed (%s)\n", __FUNCTION__, curl_easy_strerror(ret_code));
++        goto cleanup;
++    }
++    ret_code = curl_mime_filedata(part, fileFullpath);
++    if (ret_code != CURLE_OK) {
++        COMMONUTILITIES_ERROR("%s: curl_mime_filedata failed (%s)\n", __FUNCTION__, curl_easy_strerror(ret_code));
++        goto cleanup;
++    }
++    /* Set URL */
++    ret_code = curl_easy_setopt(curl, CURLOPT_URL, url);
++    if(ret_code != CURLE_OK) {
++        COMMONUTILITIES_ERROR("%s: CURLOPT_URL failed (%s)\n", __FUNCTION__, curl_easy_strerror(ret_code));
++        goto cleanup;
++    }
++    /* Set mime */
++    ret_code = curl_easy_setopt(curl, CURLOPT_MIMEPOST, mime);
++    if (ret_code != CURLE_OK) {
++        COMMONUTILITIES_ERROR("%s: CURLOPT_MIMEPOST failed (%s)\n", __FUNCTION__, curl_easy_strerror(ret_code));
++        goto cleanup;
++    }
++    ret_code = curl_easy_setopt(curl, CURLOPT_VERBOSE, 1L);
++    if (ret_code != CURLE_OK) {
++        COMMONUTILITIES_ERROR("%s: CURLOPT_VERBOSE failed (%s)\n", __FUNCTION__, curl_easy_strerror(ret_code));
++        goto cleanup;
++    }
++    ret_code = curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 30L);
++    if (ret_code != CURLE_OK) {
++        COMMONUTILITIES_ERROR("%s: CURLOPT_CONNECTTIMEOUT failed (%s)\n", __FUNCTION__, curl_easy_strerror(ret_code));
++        goto cleanup;
++    }
++    ret_code = curl_easy_setopt(curl, CURLOPT_TIMEOUT, 600L);
++    if (ret_code != CURLE_OK) {
++        COMMONUTILITIES_ERROR("%s: CURLOPT_TIMEOUT failed (%s)\n", __FUNCTION__, curl_easy_strerror(ret_code));
++        goto cleanup;
++    }
++    /* Perform Request */
++    ret_code = curl_easy_perform(curl);
++    if (ret_code != CURLE_OK) {
++        COMMONUTILITIES_ERROR("%s: curl_easy_perform failed: %s\n", __FUNCTION__, curl_easy_strerror(ret_code));
++	goto cleanup;
++    }
+ 
++    /* Extract HTTP code */
++    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
++    COMMONUTILITIES_INFO( "%s: HTTP response code=%ld\n", __FUNCTION__, http_code);
++
++    /* Report status for enhanced wrapper functions */
++    __uploadutil_set_status(http_code, (int)ret_code);
++
++cleanup:
++    if (mime)
++    {
++        curl_mime_free(mime);
++        mime = NULL;
++    }
++    if (curl)
++    {
++        /* Cleanup curl */
++        doStopUpload(curl);
++    }
++    if (ret_code != CURLE_OK || http_code < 200 || http_code >= 300)
++    {
++        COMMONUTILITIES_ERROR("%s: upload failed (curl=%s, HTTP=%ld)\n", __FUNCTION__, curl_easy_strerror(ret_code), http_code);
++        return -1;
++    }
++
++    COMMONUTILITIES_INFO("%s: upload successful\n", __FUNCTION__);
++    return 0;
++}
++#endif
+Index: uploadutils/mtls_upload.h
+==================================
+--- a/uploadutils/mtls_upload.h
++++ b/uploadutils/mtls_upload.h
+@@ -115,6 +115,15 @@ int performMetadataPostWithCertRotationEx(const char *upload_url, const char *fi
+                                           const char *extra_fields, MtlsAuth_t *sec_out,
+                                           long *http_code_out);
+ 
++#ifdef _PLATFORM_BANANAPI_R4_
++/**
++ * @brief Perform metadata POST - simplified API
++ * @param url Target URL for metadata POST
++ * @param filepath Dump file name
++ */
++int performMetapostDataWithoutCert(const char *url, const char *filepath);
++#endif /* _PLATFORM_BANANAPI_R4_ */
++
+ #ifdef __cplusplus
+ }
+ #endif
