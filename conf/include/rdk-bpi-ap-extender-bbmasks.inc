@@ -40,10 +40,19 @@ BBMASK .= "|meta-rdk-oss-reference/recipes-connectivity/wpa-supplicant/wpa-suppl
 BBMASK .= "|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-connectivity/wpa-supplicant/wpa-supplicant_%.bbappend"
 BBMASK .= "|meta-cmf-filogic/recipes-ccsp/hal/halinterface.bbappend"
 BBMASK .= "|meta-filogic/recipes-wifi/hal/halinterface.bbappend"
-BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-extended/libimobiledevice/libplist_2.2.0.bbappend', '', d)}"
+
+#MASK the wifi-agent recipes for wrynose
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-ccsp/ccsp/ccsp-wifi-agent.bbappend', '', d)}"
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-broadband/recipes-ccsp/ccsp/ccsp-wifi-agent.bbappend', '', d)}"
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-filogic/recipes-ccsp/ccsp/ccsp-wifi-agent', '', d)}"
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-filogic/recipes-wifi/ccsp/ccsp-wifi-agent.bbappend', '', d)}"
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-rdk-broadband/recipes-ccsp/ccsp/ccsp-wifi-agent.bb', '', d)}"
+
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-thirdparty/opensync-headers/', '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-mesh/recipes-thirdparty/opensync-headers/', '', d)}"
 BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'wrynose', '|meta-cmf-bananapi/meta-rdk-mtk-bpir4/recipes-common/mesh-agent/mesh-agent.bbappend', '', d)}"
+BBMASK .= "|meta-cmf-broadband/recipes-core/barton-core/"
+BBMASK .= "|meta-cmf-broadband/recipes-matter/barton-matter/"
 
 ROOTFS_POSTPROCESS_COMMAND += "remove_elfutils_libs;"
 

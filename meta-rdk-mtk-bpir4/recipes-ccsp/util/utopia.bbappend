@@ -138,5 +138,3 @@ sed -i '/Before=CcspPandMSsp.service/a Requires=mount-nvram.service' ${D}${syste
 FILES:${PN} += " \
                 /minidumps/ \
 "
-
-SRC_URI:append = " file://wrynose-mapt-v6-masquerade.patch"

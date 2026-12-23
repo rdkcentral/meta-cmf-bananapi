@@ -23,6 +23,10 @@ do_install:append () {
    install -m 644 ${UNPACKDIR}/bpi_custom_device.properties ${D}${sysconfdir}/device.properties
    ${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', 'echo "OneWiFiEnabled=true" >> ${D}${sysconfdir}/device.properties', '', d)}
    ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', 'sed -i "s/eth0/brlan0/g" ${D}${base_libdir}/rdk/startSSH.sh', '', d)}
+   ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', 'echo "ESTB_INTERFACE=brlan0" >> ${D}${sysconfdir}/device.properties', '', d)}
+   ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', 'sed -i "s/^DEVICE_TYPE=.*/DEVICE_TYPE=extender/" ${D}${sysconfdir}/device.properties', '', d)}
+   ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender', 'echo "S3_AMAZON_SIGNING_URL=" >> ${D}${sysconfdir}/device.properties', '', d)}
+
    #self heal support
    rm -rf ${D}/usr/ccsp/tad
    install -d ${D}/usr/ccsp/tad
