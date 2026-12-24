@@ -6,7 +6,7 @@ SRC_URI:remove += "git://github.com/rdk-gdcs/lan_web.git;protocol=https;branch=m
 CFLAGS:append = " -DFEATURE_SINGLE_PHY"
 CFLAGS:remove = " -DONEWIFI_MULTIAP_APP_SUPPORT"
 EXTRA_OECONF:remove = " ONEWIFI_MULTIAP_APP_SUPPORT=true"
-
+DEPENDS += " rdk-wifi-hal"
 
 DEPENDS:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'Core-RDKB', ' mesh-agent', '', d)}"
 DEPENDS:remove:wrynose = " mesh-agent"
