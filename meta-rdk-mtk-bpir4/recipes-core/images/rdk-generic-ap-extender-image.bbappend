@@ -75,6 +75,7 @@ IMAGE_INSTALL += " \
     ${@bb.utils.contains('DISTRO_FEATURES','samba','ksmbd ksmbd-tools','',d)} \
     "
 #IMAGE_INSTALL += " opensync openvswitch mesh-agent e2fsprogs "
+IMAGE_INSTALL_append = " ${@bb.utils.contains('DISTRO_FEATURES','EasyMesh','gptfdisk e2fsprogs-mke2fs util-linux util-linux-losetup coreutils','',d)}"
 IMAGE_INSTALL:append:mt7988 = " ${@bb.utils.contains('DISTRO_FEATURES','kernel6-12','eth-firmware','marvell-eth-firmware',d)} mediatek-eth-firmware "
 
 IMAGE_INSTALL:append:wrynose = " net-tools"
@@ -104,7 +105,7 @@ remove_unused_file() {
    rm -rf ${IMAGE_ROOTFS}${systemd_unitdir}/systemd/system/CcspTr069PaSsp.service
    rm -rf ${IMAGE_ROOTFS}${systemd_unitdir}/systemd/system/webconfig.service
    rm -rf ${IMAGE_ROOTFS}${systemd_unitdir}/systemd/system/dnsmasq.service
-   rm -rf ${IMAGE_ROOTFS}${systemd_unitdir}/systemd/system/RdkFwUpgradeManager.service
+   ${@bb.utils.contains('DISTRO_FEATURES', 'EasyMesh', '', 'rm -rf ${IMAGE_ROOTFS}${systemd_unitdir}/systemd/system/RdkFwUpgradeManager.service', d)}
    rm -rf ${IMAGE_ROOTFS}${systemd_unitdir}/systemd/system/RdkTelcoVoiceManager.service
    rm -rf ${IMAGE_ROOTFS}${systemd_unitdir}/systemd/system/RdkVlanManager.service
    rm -rf ${IMAGE_ROOTFS}${systemd_unitdir}/systemd/system/RdkWanManager.service
