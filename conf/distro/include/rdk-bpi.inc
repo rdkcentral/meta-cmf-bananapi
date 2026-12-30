@@ -94,6 +94,7 @@ PREFERRED_VERSION:bluez5:kirkstone = "${@bb.utils.contains('DISTRO_FEATURES', 'e
 #Wrynose build for TDK image
 PREFERRED_VERSION_jsonrpc:wrynose = "1.3.0"
 UNPACKDIR:kirkstone ?= "${WORKDIR}"
+RDK_GITDIR:kirkstone = "${UNPACKDIR}/git"
 
 #Enable Core RDKB builds
 #CORE_RDKB_ENABLED = "1"

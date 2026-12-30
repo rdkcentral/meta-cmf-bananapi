@@ -48,7 +48,7 @@ DISTRO_FEATURES:append = " rdkb_configurable_wan_interface"
 DISTRO_FEATURES:remove = "matter"
 
 UNPACKDIR:kirkstone ?= "${WORKDIR}"
-
+RDK_GITDIR:kirkstone = "${UNPACKDIR}/git"
 
 #Enable Core RDKB Ext builds
 #CORE_RDKB_EXT_ENABLED = "1"
