@@ -95,6 +95,9 @@ PREFERRED_VERSION:bluez5:kirkstone = "${@bb.utils.contains('DISTRO_FEATURES', 'e
 PREFERRED_VERSION_jsonrpc:wrynose = "1.3.0"
 UNPACKDIR:kirkstone ?= "${WORKDIR}"
 
+#Temporary fix to resolve build breakpad for rdk-wanmanager RDKBACCL-2547
+RDK_GITDIR = "${UNPACKDIR}/${BP}"
+
 #Enable Core RDKB builds
 #CORE_RDKB_ENABLED = "1"
 #CORE_RDKB_TIER-1_ENABLED = "1"
