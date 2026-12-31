@@ -34,8 +34,6 @@ DISTRO_FEATURES:append = " partner_default_ext"
 #Enable SDcard image as default
 DISTRO_FEATURES:append = " sdmmc"
 
-DISTRO_FEATURES:append = " rdkb_voice_manager_dmltr104_v2"
-
 DISTRO_FEATURES:append = " telco_voice_feature_enable_persist"
 
 #PPP Feature
